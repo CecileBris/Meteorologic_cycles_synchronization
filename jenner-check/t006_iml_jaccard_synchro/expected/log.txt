@@ -1,0 +1,81 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock 0/1 expansion/recession table standing in for Memoire1.ER (imported from the BCDating output) */
+5          libname memoire1 '.';
+NOTE: Library MEMOIRE1 assigned path=..
+6          data Memoire1.ER;
+7            do t = 1 to 60;
+8              Phase_TEMP = (sin(t*2*constant('pi')/12) > 0);
+9              Phase_PRCP = (sin(t*2*constant('pi')/12 + 0.8) > 0);
+10             Phase_WDSP = (sin(t*2*constant('pi')/9) > 0);
+11             Phase_50   = (sin(t*2*constant('pi')/28) > 0);
+12             Phase_20   = (sin(t*2*constant('pi')/28 + 1) > 0);
+13             output;
+14           end;
+15         run;
+NOTE: DATA MEMOIRE1.ER
+
+
+NOTE: The data set MEMOIRE1.ER has 60 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         proc iml;
+18         use Memoire1.ER;
+19         read ALL var {"Phase_TEMP" "Phase_PRCP" "Phase_WDSP" "Phase_50" "Phase_20"} into ER;
+20         close;
+21
+22         /* ******************* JACCARD'S METHOD ******************* */
+23
+24         /* ***** For the Expansions case ***** */
+25
+26         Expansions=j(5,5,0); /*sets a matrix of 0, where we want to put the variance covariance Matrix of Expansions*/
+27         do i=1 to ncol(ER);
+28         	do j=1 to ncol(ER);
+29         	M11=ncol(loc(ER[,i]=1 & ER[,j]=1)); /* 1 at the same time on 2 column mini, 5 column maxi */
+30         	M01=ncol(loc(ER[,i]=0 & ER[,j]=1));
+31         	M10=ncol(loc(ER[,i]=1 & ER[,j]=0));
+32         	M00=ncol(loc(ER[,i]=0 & ER[,j]=0)); /* 0 at the same time on 2 column mini, 5 column maxi */
+33         Expansions[i,j]=M11/(M01+M10+M11);
+34         	end;
+35         end;
+36         print Expansions; /* Variance Covariance Matrix for Expansions */
+37
+38         /*STEP 4: CODE rho : rho = (PSx1Sy1 - (Psx1 * Psy1)) / (sqrt(Psx1 * Psx0) * sqrt(Psy1 * Psy0)) */
+39
+40         rho=j(5,5,0); /*sets a matrix of 0, where we want to put the variance covariance Matrix of Expansions*/
+41
+42         do i=1 to ncol(ER);
+43         do j=1 to ncol(ER);
+44         	Sx1Sy1=loc(ER[,i]=1 & ER[,j]=1);
+45         	Sx1=loc(ER[,i]=1);
+46         	Sx0=loc(ER[,i]=0);
+47         	Sy1=loc(ER[,j]=1);
+48         	Sy0=loc(ER[,j]=0);
+49         	PSx1Sy1=ncol(Sx1Sy1)/nrow(ER);
+50         	PSx1=ncol(Sx1)/nrow(ER);
+51         	PSx0=ncol(Sx0)/nrow(ER);
+52         	PSy1=ncol(Sy1)/nrow(ER);
+53         	PSy0=ncol(Sy0)/nrow(ER);
+54         	rho[i,j]=(PSx1Sy1-(Psx1*Psy1))/(sqrt(Psx1*Psx0)*sqrt(Psy1*Psy0));
+55         end;
+56         end;
+57         print rho;
+58
+59         ConcI=j(5,5,0);
+60         do i=1 to ncol(ER);
+61         do j=1 to ncol(ER);
+62         	ConcI[i,j]=(ER[,i]`*ER[,j]+(1-ER[,i])`*(1-ER[,j]))/nrow(ER);
+63         end;
+64         end;
+65         print ConcI;
+66         quit;
+NOTE: PROC IML 
+
+
+NOTE: PROC IML elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

@@ -1,0 +1,57 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname memoire1 '.';
+NOTE: Library MEMOIRE1 assigned path=..
+5          data Memoire1.Meteo_sync;
+6            do var1 = 240 to 339;
+7              dateok = intnx("month", '01JAN1954'd, var1 - 1);
+8              format dateok date9.;
+9              TEMP = 27 + 1.2*sin(var1*2*constant('pi')/12) + 0.02*(var1-240) + 0.3*sin(var1*1.7);
+10             output;
+11           end;
+12         run;
+NOTE: DATA MEMOIRE1.METEO_SYNC
+
+
+NOTE: The data set MEMOIRE1.METEO_SYNC has 100 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+13
+14         /******************** Temperatures ********************/
+15
+16         proc ucm data=Memoire1.Meteo_sync;
+17         id dateok interval=month;
+18         irregular plot=smooth;
+19         level plot=smooth var=0 noest ;
+20         slope plot=smooth var=6.94e-5; /*Hodrick-Prescott's filter : 6.94e-5 = 1/14400 (14400 reference variance associated to the slope)*/
+21         model TEMP;
+22         forecast outfor=Memoire1.TEMP_Cycle(rename=(S_IRREG = TEMP_smooth S_SLOPE = TEMP_Slope)); /*OUT : Irregular component i.e. residuals & Slope*/
+23         run;
+NOTE: PROC UCM data=MEMOIRE1.METEO_SYNC
+
+NOTE: OUTFOR dataset MEMOIRE1.TEMP_CYCLE created with 112 observations.
+NOTE: ODS plot written: ./ods_output/ucm_components.svg
+NOTE: ODS plot written: ./ods_output/ucm_forecast.svg
+NOTE: ODS plot written: ./ods_output/ucm_diagnostics.svg
+NOTE: Processed 100 rows.
+24         /*To select only the statistics we are interested in*/
+25         proc sql;
+26            create table Memoire1.TEMP_cyc as
+27               select dateok, TEMP_smooth, TEMP_Slope
+28               from Memoire1.TEMP_Cycle;
+29         quit;
+NOTE: PROC SQL 
+
+NOTE: Table MEMOIRE1.TEMP_CYC created, with 100 rows and 3 columns.
+NOTE: PROC SQL statement used.
+30         proc print data=Memoire1.TEMP_cyc(obs=12); run;
+NOTE: PROC PRINT data=MEMOIRE1.TEMP_CYC
+
+
+NOTE: There were 12 observations read from the data set MEMOIRE1.TEMP_CYC.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

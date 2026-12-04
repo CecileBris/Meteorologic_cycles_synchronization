@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-04T18:25:08.606044Z",
+  "_captured_run_id": "r_d3dfd265a24c48b687dc330402ab6143",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MEMOIRE1.METEO_SYNC has 100 observations and 4 variables.",
+    "NOTE: The data set MEMOIRE1.T_PBSPLINE has 100 observations and 6 variables.",
+    "NOTE: The data set MEMOIRE1.F50_PBSPLINE has 100 observations and 6 variables.",
+    "NOTE: There were 8 observations read from the data set MEMOIRE1.T_PBSPLINE."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

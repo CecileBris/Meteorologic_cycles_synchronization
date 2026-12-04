@@ -1,0 +1,60 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname memoire1 '.';
+NOTE: Library MEMOIRE1 assigned path=..
+5          data Memoire1.Meteo_sync;
+6            do var1 = 240 to 339;
+7              dateok = intnx("month", '01JAN1954'd, var1 - 1);
+8              format dateok date9.;
+9              fifty  = 15*sin(var1*2*constant('pi')/28) + 2*cos(var1*1.3);
+10             twenty = 10*sin(var1*2*constant('pi')/28 + 1) + 2*sin(var1*0.7);
+11             output;
+12           end;
+13         run;
+NOTE: DATA MEMOIRE1.METEO_SYNC
+
+
+NOTE: The data set MEMOIRE1.METEO_SYNC has 100 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+14
+15         proc model data = Memoire1.Meteo_sync ;
+16         fifty = a+b*lag(fifty)+c*lag2(fifty);
+17         fit fifty /outresid out = Memoire1.Res_fifty(rename=(fifty=r_f50));
+18         run ;
+19         /******************** Twenty hPaN QBO ********************/
+20
+21         proc model data = Memoire1.Meteo_sync ;
+NOTE: PROC MODEL data=MEMOIRE1.METEO_SYNC
+
+NOTE:   Equations: 1, Parameters: 0, FIT statements: 1, SOLVE statements: 0
+NOTE: The Final Convergence Criteria table (ODS ConvCrit: R, PPC, RPC, Object, Trace(S), Objective Value) is not produced by PROC MODEL in Jenner -- those convergence measures are internal to the SAS minimizer and are not available here (see SAS spec etsug#03786, etsug#03672).
+NOTE: Output dataset MEMOIRE1.RES_FIFTY created with 98 observations.
+NOTE: ODS plot written: ./ods_output/model_residuals.svg
+NOTE: ODS plot written: ./ods_output/model_fit.svg
+NOTE: ODS plot written: ./ods_output/model_diagnostics.svg
+NOTE: PROC MODEL completed. 1 model(s) processed.
+22         twenty = a+b*lag(twenty)+c*lag2(twenty);
+23         fit twenty /outresid out = Memoire1.Res_twenty(rename=(twenty=r_t20));
+24         run ;
+25         quit ;
+26         proc print data=Memoire1.Res_fifty(obs=6); run;
+NOTE: PROC MODEL data=MEMOIRE1.METEO_SYNC
+
+NOTE:   Equations: 1, Parameters: 0, FIT statements: 1, SOLVE statements: 0
+NOTE: The Final Convergence Criteria table (ODS ConvCrit: R, PPC, RPC, Object, Trace(S), Objective Value) is not produced by PROC MODEL in Jenner -- those convergence measures are internal to the SAS minimizer and are not available here (see SAS spec etsug#03786, etsug#03672).
+NOTE: Output dataset MEMOIRE1.RES_TWENTY created with 98 observations.
+NOTE: ODS plot written: ./ods_output/model_residuals.svg
+NOTE: ODS plot written: ./ods_output/model_fit.svg
+NOTE: ODS plot written: ./ods_output/model_diagnostics.svg
+NOTE: PROC MODEL completed. 1 model(s) processed.
+NOTE: PROC PRINT data=MEMOIRE1.RES_FIFTY
+
+
+NOTE: There were 6 observations read from the data set MEMOIRE1.RES_FIFTY.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
