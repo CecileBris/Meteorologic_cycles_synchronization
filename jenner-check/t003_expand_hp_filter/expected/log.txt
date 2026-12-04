@@ -1,0 +1,64 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname memoire1 '.';
+NOTE: Library MEMOIRE1 assigned path=..
+5          data Memoire1.Meteo_sync;
+6            do var1 = 240 to 339;
+7              dateok = intnx("month", '01JAN1954'd, var1 - 1);
+8              format dateok date9.;
+9              TEMP   = 27 + 1.2*sin(var1*2*constant('pi')/12) + 0.3*sin(var1*1.7);
+10             fifty  = 15*sin(var1*2*constant('pi')/28) + 2*cos(var1*1.3);
+11             output;
+12           end;
+13         run;
+NOTE: DATA MEMOIRE1.METEO_SYNC
+
+
+NOTE: The data set MEMOIRE1.METEO_SYNC has 100 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+14
+15         /******************** Temperatures ********************/
+16
+17         proc expand data=Memoire1.Meteo_sync out=Memoire1.T_pbspline
+18         method=spline plots=transformout;
+19         	id dateok;
+20         	convert Temp=T_trend / transformout=(hp_t 14400) ; /* Hodrick-Prescott's filter : 14400 reference variance associated to the slope */
+21         	convert Temp=T_cycle / transformout=(hp_c 14400) ; /* Hodrick-Prescott's filter : 14400 reference variance for monthly time series */
+22         run;
+NOTE: PROC EXPAND data=MEMOIRE1.METEO_SYNC
+
+NOTE: The data set MEMOIRE1.T_PBSPLINE has 100 observations and 6 variables.
+NOTE: ODS plot written: ./ods_output/TransformedOutputSeriesPlot.svg
+NOTE: ODS plot written: ./ods_output/TransformedOutputSeriesPlot1.svg
+23         /******************** Fifty hPaN QBO ********************/
+24         proc expand data=Memoire1.Meteo_sync out=Memoire1.F50_pbspline
+25         method=spline plots=transformout;
+26         	id dateok;
+27         	convert fifty=F50_trend / transformout=(hp_t 219000) ; /* Trend result is biased here */
+28         	convert fifty=F50_cycle / transformout=(hp_c 14400) ;
+29         run;
+NOTE: PROC EXPAND data=MEMOIRE1.METEO_SYNC
+
+NOTE: The data set MEMOIRE1.F50_PBSPLINE has 100 observations and 6 variables.
+NOTE: ODS plot written: ./ods_output/TransformedOutputSeriesPlot2.svg
+NOTE: ODS plot written: ./ods_output/TransformedOutputSeriesPlot3.svg
+30         proc print data=Memoire1.T_pbspline(obs=8); run;
+NOTE: PROC PRINT data=MEMOIRE1.T_PBSPLINE
+
+
+NOTE: There were 8 observations read from the data set MEMOIRE1.T_PBSPLINE.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31         proc print data=Memoire1.F50_pbspline(obs=8); run;
+NOTE: PROC PRINT data=MEMOIRE1.F50_PBSPLINE
+
+
+NOTE: There were 8 observations read from the data set MEMOIRE1.F50_PBSPLINE.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

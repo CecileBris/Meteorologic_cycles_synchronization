@@ -1,0 +1,119 @@
+                                                   The Jenner System                18:25 Friday, December 4, 2026     1
+
+
+                                                   The UCM Procedure
+
+
+          Input Data Set
+
+Name                MEMOIRE1.METEO_SYNC
+Time ID Variable    dateok
+
+          Estimation Span Summary
+
+Variable  Type           First       Last    Nobs   NMiss         Min         Max        Mean      StdDev
+TEMP      Dependent  01DEC1973  01MAR1982     100       0  25.9285966  30.0911638  28.0177722  1.03527569
+
+          Forecast Span Summary
+
+Variable  Type           First       Last    Nobs   NMiss         Min         Max        Mean      StdDev
+TEMP      Dependent  01DEC1973  01MAR1982     100       0  25.9285966  30.0911638  28.0177722  1.03527569
+
+          Fixed Parameters in the Model
+
+Component    Parameter             Value
+Level        Error Variance            0
+
+          Preliminary Estimates of the Free Parameters
+
+Component    Parameter          Estimate
+Irregular    Error Variance   0.29981108
+Slope        Error Variance    0.0000694
+
+                              Likelihood Optimization Algorithm Converged in 5 Iterations.
+
+          Final Estimates of the Free Parameters
+
+                                           Approx              Approx
+Component    Parameter          Estimate   Std Error  t Value  Pr > |t|
+Irregular    Error Variance  1.30043E-10           .        .         .
+Slope        Error Variance   0.28413376  0.00912274    31.15    <.0001
+
+          Likelihood Based Fit Statistics
+
+Statistic                                  Value
+Diffuse Log Likelihood                    -77.36
+Diffuse Part of Log Likelihood                 0
+Non-Missing Observations Used                100
+Estimated Parameters                           2
+Initialized Diffuse State Elements             2
+Normalized Residual Sum of Squares        97.922
+AIC (smaller is better)                   158.72
+BIC (smaller is better)                   163.89
+AICC (smaller is better)                  158.85
+HQIC (smaller is better)                  160.81
+CAIC (smaller is better)                  165.89
+
+          Fit Statistics Based on Residuals
+
+Mean Squared Error                       0.28397
+Root Mean Squared Error                  0.53289
+Mean Absolute Percentage Error           1.65556
+Maximum Percent Error                    3.16196
+R-Square                                 0.73443
+Adjusted R-Square                        0.73166
+Random Walk R-Square                     0.01933
+Amemiya's Adjusted R-Square              0.72336
+
+Number of non-missing residuals used for computing the fit statistics = 98
+
+     Significance Analysis of Components
+          (Based on the Final State)
+
+Component       DF    Chi-Square  Pr > ChiSq
+Irregular        1          0.00      1.0000
+Level            1 6867822737436      <.0001
+Slope            1          0.15      0.6989
+
+          Trend Information (Based on the Final State)
+
+Name     Estimate  Standard Error
+Level  29.8849686       0.0000114
+Slope  -0.2061953      0.53304199
+
+                    Forecasts
+
+                               Standard
+   Obs     dateok  Forecast       Error   95% Confidence Limits
+   101  01APR1982   29.6788      0.5330     28.6340     30.7235
+   102  01MAY1982   29.4726      1.1919     27.1365     31.8087
+   103  01JUN1982   29.2664      1.9945     25.3573     33.1755
+   104  01JUL1982   29.0602      2.9196     23.3379     34.7825
+   105  01AUG1982   28.8540      3.9531     21.1060     36.6020
+   106  01SEP1982   28.6478      5.0849     18.6816     38.6140
+   107  01OCT1982   28.4416      6.3070     16.0800     40.8032
+   108  01NOV1982   28.2354      7.6134     13.3135     43.1573
+   109  01DEC1982   28.0292      8.9988     10.3919     45.6665
+   110  01JAN1983   27.8230     10.4590      7.3237     48.3224
+   111  01FEB1983   27.6168     11.9905      4.1159     51.1177
+   112  01MAR1983   27.4106     13.5900      0.7748     54.0465
+
+
+                                                   The Jenner System                18:25 Friday, December 4, 2026     2
+
+                                                              TEMP_        TEMP_
+                                       Obs       dateok      smooth        Slope
+
+                                         1    01DEC1973    -3.717E-10     1.02726
+                                         2    01JAN1974       5.7E-10     0.21516
+                                         3    01FEB1974    1.3779E-10    -0.16360
+                                         4    01MAR1974    -6.603E-10     0.19204
+                                         5    01APR1974    1.1082E-10    -0.16062
+                                         6    01MAY1974    6.9969E-10    -0.97945
+                                         7    01JUN1974    -2.519E-10    -0.73568
+                                         8    01JUL1974    -6.348E-10     0.02033
+                                         9    01AUG1974    3.7624E-10    -0.09836
+                                        10    01SEP1974    4.6988E-10    -0.26972
+                                        11    01OCT1974    -5.758E-10     0.53291
+                                        12    01NOV1974    -3.895E-10     1.05151
+

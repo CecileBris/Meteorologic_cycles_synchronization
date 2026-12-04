@@ -1,0 +1,144 @@
+                                                   The Jenner System                18:25 Friday, December 4, 2026     1
+
+
+                            Model Summary
+
+  Model Variables                                   1
+  Parameters                                        3
+  Equations                                         1
+  Number of Statements                              1
+
+  Model Variables    fifty
+  Parameters         a b c
+  Equations          fifty
+
+
+                                                  The MODEL Procedure
+
+                     Dependent Variable: fifty
+
+                Nonlinear OLS Summary of Residual Errors
+
+                    DF        DF
+  Equation       Model     Error          SSE          MSE   Root MSE   R-Square   Adj R-Sq
+  -----------  -------  --------  -----------  -----------  ---------  ---------  ---------
+  FIFTY              3        95  343.58727757  3.616708185  1.9017645  0.9692340  0.9685863
+  -----------  -------  --------  -----------  -----------  ---------  ---------  ---------
+
+                     OLS Estimation Summary
+
+                      Minimization Summary
+
+  Parameters Estimated                              3
+  Method                                        Gauss
+  Iterations                                        1
+
+  ---------------------------------------------------------------
+  Number of Observations                           98
+  DF (Error)                                       95
+  SSE                                        343.5873
+  MSE                                        3.616708
+  R-Square                                     0.9692
+  Adj R-Sq                                     0.9686
+  Converged                                       Yes
+  ---------------------------------------------------------------
+
+                     Observations Processed
+
+  Read                                     100
+  Solved                                   100
+  First                                      3
+  Last                                     100
+  Used                                      98
+  Missing                                    0
+  Lagged                                     2
+
+
+                       Nonlinear OLS Parameter Estimates
+
+                                   Approx                    Approx
+  Parameter      Estimate        Std Err    t Value    Pr > |t|
+  -----------  ------------  ------------  ---------  -----------
+  A                 -0.0093       0.1937     -0.05      0.9619
+  B                  1.7058       0.0661     25.83      <.0001
+  C                 -0.7712       0.0662    -11.65      <.0001
+  -----------  ------------  ------------  ---------  -----------
+
+                                                   The Jenner System                18:25 Friday, December 4, 2026     2
+
+
+                            Model Summary
+
+  Model Variables                                   1
+  Parameters                                        3
+  Equations                                         1
+  Number of Statements                              1
+
+  Model Variables    twenty
+  Parameters         a b c
+  Equations          twenty
+
+
+                                                  The MODEL Procedure
+
+                     Dependent Variable: twenty
+
+                Nonlinear OLS Summary of Residual Errors
+
+                    DF        DF
+  Equation       Model     Error          SSE          MSE   Root MSE   R-Square   Adj R-Sq
+  -----------  -------  --------  -----------  -----------  ---------  ---------  ---------
+  TWENTY             3        95  31.96667842  0.336491352  0.5800787  0.9936287  0.9934946
+  -----------  -------  --------  -----------  -----------  ---------  ---------  ---------
+
+                     OLS Estimation Summary
+
+                      Minimization Summary
+
+  Parameters Estimated                              3
+  Method                                        Gauss
+  Iterations                                        1
+
+  ---------------------------------------------------------------
+  Number of Observations                           98
+  DF (Error)                                       95
+  SSE                                         31.9667
+  MSE                                        0.336491
+  R-Square                                     0.9936
+  Adj R-Sq                                     0.9935
+  Converged                                       Yes
+  ---------------------------------------------------------------
+
+                     Observations Processed
+
+  Read                                     100
+  Solved                                   100
+  First                                      3
+  Last                                     100
+  Used                                      98
+  Missing                                    0
+  Lagged                                     2
+
+
+                       Nonlinear OLS Parameter Estimates
+
+                                   Approx                    Approx
+  Parameter      Estimate        Std Err    t Value    Pr > |t|
+  -----------  ------------  ------------  ---------  -----------
+  A                  0.0054       0.0590      0.09      0.9268
+  B                  1.8785       0.0321     58.48      <.0001
+  C                 -0.9432       0.0319    -29.56      <.0001
+  -----------  ------------  ------------  ---------  -----------
+
+                                                   The Jenner System                18:25 Friday, December 4, 2026     3
+
+                                                                                             _LAG1_      _LAG2_
+       Obs    _ESTYPE_    _TYPE_      _WEIGHT_    VAR1    DATEOK      r_f50      TWENTY       FIFTY       FIFTY
+
+        1       OLS       RESIDUAL        1        242     5145     -2.05916    -9.95780     -8.0464     -7.6184
+        2       OLS       RESIDUAL        1        243     5173     -3.12974    -7.64184     -9.9186     -8.0464
+        3       OLS       RESIDUAL        1        244     5204     -0.62371    -5.31123    -13.8528     -9.9186
+        4       OLS       RESIDUAL        1        245     5234      1.93941    -3.48269    -16.6138    -13.8528
+        5       OLS       RESIDUAL        1        246     5265      1.00012    -2.28639    -15.7263    -16.6138
+        6       OLS       RESIDUAL        1        247     5295     -1.83623    -1.44128    -13.0227    -15.7263
+

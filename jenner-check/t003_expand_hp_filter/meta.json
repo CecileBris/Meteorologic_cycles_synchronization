@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_expand_hp_filter",
+  "source_file": "Full_Code.sas",
+  "source_blob_sha": "23e29fcb7081e5f0b61318391e3a6f0d2e325bba",
+  "source_commit": "04de45dcde9c37963599a734c18701d2f86eabb9",
+  "notes": "PROC EXPAND spline with hp_t/hp_c transformout on mock TEMP and fifty series; data steps replace the local CSV imports, analysis statements copied from Full_Code.sas"
+}

@@ -1,0 +1,145 @@
+                                                   The Jenner System                18:25 Friday, December 4, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: TEMP                                                
+
+                                         Number of Observations Read        81
+                                         Number of Observations Used        81
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   4   0.18211   0.04553      0.06    0.9939
+                           Error                  76  60.92707   0.80167                    
+                           Corrected Total        80  61.10918                              
+
+                               Root MSE             0.89536    R-Square            0.0030
+                               Dependent Mean      27.03634    Adj R-Sq           -0.0495
+                               Coeff Var            3.31170
+
+                                                  Parameter Estimates                         
+
+                          Variable         DF     Estimate  Standard Error   t Value  Pr > |t|
+                          ---------  --------  -----------  --------------  --------  --------
+                          Intercept         1     26.99245         0.76880     35.11    <.0001
+                          PRCP              1      0.00841         0.03309      0.25    0.8000
+                          WDSP              1  -0.00084788         0.16140     -0.01    0.9958
+                          fifty             1      0.00245         0.01086      0.23    0.8223
+                          twenty            1     -0.00674         0.01669     -0.40    0.6874
+
+
+                                                   The Jenner System                18:25 Friday, December 4, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: PRCP                                                
+
+                                         Number of Observations Read        81
+                                         Number of Observations Used        81
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   4    3.79854   0.94964      0.10    0.9826
+                           Error                  76  731.64540   9.62691                    
+                           Corrected Total        80  735.44395                              
+
+                               Root MSE             3.10273    R-Square            0.0052
+                               Dependent Mean       5.90738    Adj R-Sq           -0.0472
+                               Coeff Var           52.52291
+
+                                                  Parameter Estimates                       
+
+                           Variable         DF  Estimate  Standard Error   t Value  Pr > |t|
+                           ---------  --------  --------  --------------  --------  --------
+                           Intercept         1   4.37845        11.04392      0.40    0.6929
+                           TEMP              1   0.10099         0.39733      0.25    0.8000
+                           WDSP              1  -0.26823         0.55846     -0.48    0.6324
+                           fifty             1  -0.00658         0.03764     -0.17    0.8617
+                           twenty            1   0.02325         0.05783      0.40    0.6887
+
+
+                                                   The Jenner System                18:25 Friday, December 4, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: TEMP                                                
+
+                                         Number of Observations Read        81
+                                         Number of Observations Used        81
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   4   0.18211   0.04553      0.06    0.9939
+                           Error                  76  60.92707   0.80167                    
+                           Corrected Total        80  61.10918                              
+
+                               Root MSE             0.89536    R-Square            0.0030
+                               Dependent Mean      27.03634    Adj R-Sq           -0.0495
+                               Coeff Var            3.31170
+
+                                                  Parameter Estimates                                           
+
+                                                                                Heteroscedasticity Consistent
+        Variable         DF     Estimate  Standard Error   t Value  Pr > |t|  Standard Error   t Value  Pr > |t|
+        ---------  --------  -----------  --------------  --------  --------  --------------  --------  --------
+        Intercept         1     26.99245         0.76880     35.11    <.0001         0.72935     37.01    <.0001
+        PRCP              1      0.00841         0.03309      0.25    0.8000         0.02442      0.34    0.7315
+        WDSP              1  -0.00084788         0.16140     -0.01    0.9958         0.15341     -0.01    0.9956
+        fifty             1      0.00245         0.01086      0.23    0.8223         0.01087      0.23    0.8224
+        twenty            1     -0.00674         0.01669     -0.40    0.6874         0.01571     -0.43    0.6691
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                           14       34.70      0.0016
+
+
+                                                   The Jenner System                18:25 Friday, December 4, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: twenty                                               
+
+                                         Number of Observations Read        81
+                                         Number of Observations Used        81
+
+                                                  Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares     Square   F Value    Pr > F
+                          ---------------  --------  ----------  ---------  --------  --------
+                          Model                   4  1300.07277  325.01819      8.60    <.0001
+                          Error                  76  2872.81275   37.80017                    
+                          Corrected Total        80  4172.88552                               
+
+                               Root MSE             6.14818    R-Square            0.3116
+                               Dependent Mean       0.30133    Adj R-Sq            0.2753
+                               Coeff Var         2040.33239
+
+                                                  Parameter Estimates                                         
+
+                                                                              Heteroscedasticity Consistent
+         Variable         DF  Estimate  Standard Error   t Value  Pr > |t|  Standard Error   t Value  Pr > |t|
+         ---------  --------  --------  --------------  --------  --------  --------------  --------  --------
+         Intercept         1   0.56879        21.90652      0.03    0.9794        20.64416      0.03    0.9781
+         TEMP              1  -0.31777         0.78682     -0.40    0.6874         0.74171     -0.43    0.6696
+         PRCP              1   0.09131         0.22706      0.40    0.6887         0.22283      0.41    0.6831
+         WDSP              1   1.72603         1.09045      1.58    0.1176         1.03606      1.67    0.0998
+         fifty             1   0.35148         0.06277      5.60    <.0001         0.04096      8.58    <.0001
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                           14       62.46      <.0001
+

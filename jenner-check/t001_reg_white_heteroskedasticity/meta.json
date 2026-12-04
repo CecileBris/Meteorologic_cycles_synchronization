@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_reg_white_heteroskedasticity",
+  "source_file": "Full_Code.sas",
+  "source_blob_sha": "23e29fcb7081e5f0b61318391e3a6f0d2e325bba",
+  "source_commit": "04de45dcde9c37963599a734c18701d2f86eabb9",
+  "notes": "PROC REG on a mock monthly series standing in for Meteo_sync; runs the author's linear and SPEC WHITE models; data steps replace the local CSV imports, analysis statements copied from Full_Code.sas"
+}

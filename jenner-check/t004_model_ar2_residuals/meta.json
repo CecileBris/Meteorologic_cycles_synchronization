@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_model_ar2_residuals",
+  "source_file": "Full_Code.sas",
+  "source_blob_sha": "23e29fcb7081e5f0b61318391e3a6f0d2e325bba",
+  "source_commit": "04de45dcde9c37963599a734c18701d2f86eabb9",
+  "notes": "PROC MODEL AR(2) via lag/lag2 with outresid on mock QBO 50/20 hPa series; data steps replace the local CSV imports, analysis statements copied from Full_Code.sas"
+}

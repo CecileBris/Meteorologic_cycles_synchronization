@@ -1,0 +1,71 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname memoire1 '.';
+NOTE: Library MEMOIRE1 assigned path=..
+5          data Memoire1.Meteo_pm;
+6            do var1 = 1 to 90;
+7              dateok = intnx("month", '01JAN1954'd, var1 - 1);
+8              format dateok date9.;
+9              r_f50  = sin(var1*2*constant('pi')/28) + 0.2*cos(var1*1.3);
+10             r_temp = 0.6*sin((var1-3)*2*constant('pi')/28) + 0.3*sin(var1*1.1);
+11             r_prcp = 0.5*cos(var1*2*constant('pi')/12) + 0.2*sin(var1*0.8);
+12             output;
+13           end;
+14         run;
+NOTE: DATA MEMOIRE1.METEO_PM
+
+
+NOTE: The data set MEMOIRE1.METEO_PM has 90 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+15
+16         proc timeseries data=Memoire1.Meteo_pm out=Memoire1.CCMeteo_pm;
+17         var r_f50 r_temp r_prcp ;
+18         run;
+NOTE: PROC TIMESERIES data=MEMOIRE1.METEO_PM
+
+NOTE: Variable: r_f50
+NOTE: Number of Observations: 90
+NOTE: Seasonality: 1
+NOTE: Decomposition Mode: multoradd
+NOTE: Output dataset MEMOIRE1.CCMETEO_PM created with 90 observations.
+19
+20         /* TEMP FIFTY comparison */
+21
+22         proc timeseries data=Memoire1.CCMeteo_pm OUTCROSSCORR=Memoire1.CCTF(rename=(CCF=CCTF)); /* Calculates the cross-correlation & OUT in CC */
+23         var r_temp;
+24         crossvar  r_f50;
+25         crosscorr lag n ccf ccfprob; /*crosscorrelation, lag, nomber of used data, ccf : crossed-correlation, ccfprob : probability of ccf -> pvalue .*/
+26         run;
+NOTE: PROC TIMESERIES data=MEMOIRE1.CCMETEO_PM
+
+NOTE: Variable: r_temp
+NOTE: Number of Observations: 90
+NOTE: Seasonality: 1
+NOTE: Decomposition Mode: multoradd
+NOTE: The data set MEMOIRE1.CCTF has 49 observations and 6 variables.
+27         /* PRCP TEMP comparison */
+28
+29         proc timeseries data=Memoire1.CCMeteo_pm OUTCROSSCORR=Memoire1.CCPT(rename=(CCF=CCPT));
+30         var r_prcp;
+31         crossvar  r_temp;
+32         crosscorr lag n ccf ccfprob;
+33         run;
+NOTE: PROC TIMESERIES data=MEMOIRE1.CCMETEO_PM
+
+NOTE: Variable: r_prcp
+NOTE: Number of Observations: 90
+NOTE: Seasonality: 1
+NOTE: Decomposition Mode: multoradd
+NOTE: The data set MEMOIRE1.CCPT has 49 observations and 6 variables.
+34         proc print data=Memoire1.CCTF(obs=10); run;
+NOTE: PROC PRINT data=MEMOIRE1.CCTF
+
+
+NOTE: There were 10 observations read from the data set MEMOIRE1.CCTF.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

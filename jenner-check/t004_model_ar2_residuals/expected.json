@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-04T18:25:17.004063Z",
+  "_captured_run_id": "r_27142abb4cf742be87bb6170ad0aeb18",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MEMOIRE1.METEO_SYNC has 100 observations and 4 variables.",
+    "NOTE: There were 6 observations read from the data set MEMOIRE1.RES_FIFTY."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
